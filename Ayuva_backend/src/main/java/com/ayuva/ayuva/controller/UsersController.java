@@ -1,5 +1,7 @@
 package com.ayuva.ayuva.controller;
 
+import com.ayuva.ayuva.dto.LoginRequest;
+import com.ayuva.ayuva.dto.LoginResponse;
 import com.ayuva.ayuva.dto.UserUpdateRequest;
 import com.ayuva.ayuva.entity.Users;
 import com.ayuva.ayuva.service.UsersService;
@@ -52,5 +54,12 @@ public class UsersController {
     {
         usersService.deleteUser(id);
         return "User deleted successfully.";
+    }
+
+    //login endpoint
+    @PostMapping("/login")
+    public LoginResponse loginUser(@Valid @RequestBody LoginRequest loginRequest)
+    {
+        return usersService.login(loginRequest);
     }
 }

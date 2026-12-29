@@ -34,6 +34,13 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>("Validation failed:\n" + errors, HttpStatus.BAD_REQUEST);
     }
+
+    //handling invalid credentials during login
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<String> handleInvalidCredentials(InvalidCredentialsException e)
+    {
+        return new ResponseEntity<>(e.getMessage(), HttpStatus.UNAUTHORIZED);
+    }
 }
 
 
