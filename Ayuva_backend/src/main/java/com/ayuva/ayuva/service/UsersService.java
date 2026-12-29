@@ -4,18 +4,22 @@ import com.ayuva.ayuva.dto.UserUpdateRequest;
 import com.ayuva.ayuva.entity.Users;
 import com.ayuva.ayuva.exception.UserNotFoundException;
 import com.ayuva.ayuva.repository.UsersRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.ayuva.ayuva.exception.EmailAlreadyExistsException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
 
 @Service
 public class UsersService {
     private final UsersRepository usersRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UsersService (UsersRepository usersRepository)
+    public UsersService (UsersRepository usersRepository, PasswordEncoder passwordEncoder)
     {
         this.usersRepository=usersRepository;
+        this.passwordEncoder=passwordEncoder;
     }
 
     public Users createUser(Users user)
@@ -24,6 +28,8 @@ public class UsersService {
         {
             throw new EmailAlreadyExistsException("Email already exists");
         }
+
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         user.setRole("General User");
         user.setVerificationStatus("Not Requested");
 
