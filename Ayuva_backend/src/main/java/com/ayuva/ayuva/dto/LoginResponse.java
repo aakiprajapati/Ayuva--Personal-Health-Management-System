@@ -13,6 +13,8 @@ public class LoginResponse {
     private String profilePicture;
     private String role;
     private String verificationStatus;
+    private String accessToken;
+    private String refreshToken;
 
     public Long getUserId() {
         return userId;
@@ -84,5 +86,21 @@ public class LoginResponse {
 
     public void setVerificationStatus(String verificationStatus) {
         this.verificationStatus = verificationStatus;
+    }
+
+    public String getAccessToken() {
+        return accessToken;
+    }
+
+    public void setAccessToken(String accessToken) {
+        this.accessToken = accessToken;
+    }
+
+    public String getRefreshToken() {
+        return refreshToken;
+    }
+
+    public void setRefreshToken(String refreshToken) {
+        this.refreshToken = refreshToken;
     }
 }

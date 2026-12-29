@@ -7,6 +7,7 @@ import com.ayuva.ayuva.entity.Users;
 import com.ayuva.ayuva.exception.InvalidCredentialsException;
 import com.ayuva.ayuva.exception.UserNotFoundException;
 import com.ayuva.ayuva.repository.UsersRepository;
+import com.ayuva.ayuva.security.JwtService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.ayuva.ayuva.exception.EmailAlreadyExistsException;
@@ -18,11 +19,13 @@ import java.util.List;
 public class UsersService {
     private final UsersRepository usersRepository;
     private final PasswordEncoder passwordEncoder;
+    private final JwtService jwtService;
 
-    public UsersService (UsersRepository usersRepository, PasswordEncoder passwordEncoder)
+    public UsersService (UsersRepository usersRepository, PasswordEncoder passwordEncoder, JwtService jwtService)
     {
         this.usersRepository=usersRepository;
         this.passwordEncoder=passwordEncoder;
+        this.jwtService=jwtService;
     }
 
     public Users createUser(Users user)
@@ -98,6 +101,9 @@ public class UsersService {
         loginResponse.setProfilePicture(user.getProfilePicture());
         loginResponse.setRole(user.getRole());
         loginResponse.setVerificationStatus(user.getVerificationStatus());
+
+        loginResponse.setAccessToken(jwtService.generateToken(user));
+        loginResponse.setRefreshToken(jwtService.generateRefreshToken(user));
 
         return loginResponse;
     }
