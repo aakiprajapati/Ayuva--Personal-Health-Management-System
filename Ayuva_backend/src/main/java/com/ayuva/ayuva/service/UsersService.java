@@ -1,5 +1,6 @@
 package com.ayuva.ayuva.service;
 
+import com.ayuva.ayuva.dto.UserUpdateRequest;
 import com.ayuva.ayuva.entity.Users;
 import com.ayuva.ayuva.exception.UserNotFoundException;
 import com.ayuva.ayuva.repository.UsersRepository;
@@ -17,7 +18,7 @@ public class UsersService {
         this.usersRepository=usersRepository;
     }
 
-    public Users registerUser (Users user)
+    public Users createUser(Users user)
     {
         if (usersRepository.existsByEmail(user.getEmail()))
         {
@@ -42,7 +43,7 @@ public class UsersService {
     }
 
     //updating user
-    public Users updateUser(Long id, Users updatedUser)
+    public Users updateUser(Long id, UserUpdateRequest updatedUser)
     {
         Users existingUser= usersRepository.findById(id)
                 .orElseThrow(()-> new UserNotFoundException("User not found with ID: " +id));
