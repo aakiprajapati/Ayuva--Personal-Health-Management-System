@@ -1,0 +1,67 @@
+package com.ayuva.ayuva.service;
+
+import com.ayuva.ayuva.entity.Users;
+import com.ayuva.ayuva.exception.UserNotFoundException;
+import com.ayuva.ayuva.repository.UsersRepository;
+import org.springframework.stereotype.Service;
+import com.ayuva.ayuva.exception.EmailAlreadyExistsException;
+
+import java.util.List;
+
+@Service
+public class UsersService {
+    private final UsersRepository usersRepository;
+
+    public UsersService (UsersRepository usersRepository)
+    {
+        this.usersRepository=usersRepository;
+    }
+
+    public Users registerUser (Users user)
+    {
+        if (usersRepository.existsByEmail(user.getEmail()))
+        {
+            throw new EmailAlreadyExistsException("Email already exists");
+        }
+        user.setRole("General User");
+        user.setVerificationStatus("Not Requested");
+
+        return usersRepository.save(user);
+    }
+
+    //retrieving all users
+    public List<Users> getAllUsers()
+    {
+        return usersRepository.findAll();
+    }
+
+    //retrieving user by id
+    public Users getUserById(Long id) {
+        return usersRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException("User not found with ID: "+id));
+    }
+
+    //updating user
+    public Users updateUser(Long id, Users updatedUser)
+    {
+        Users existingUser= usersRepository.findById(id)
+                .orElseThrow(()-> new UserNotFoundException("User not found with ID: " +id));
+
+        existingUser.setFirstName(updatedUser.getFirstName());
+        existingUser.setLastName(updatedUser.getLastName());
+        existingUser.setDateOfBirth(updatedUser.getDateOfBirth());
+        existingUser.setGender(updatedUser.getGender());
+        existingUser.setProfilePicture(updatedUser.getProfilePicture());
+
+        return usersRepository.save(existingUser);
+    }
+
+    //deleting user
+    public void deleteUser(Long id)
+    {
+       Users user= usersRepository.findById(id).
+               orElseThrow(()-> new UserNotFoundException("User not found with ID: "+ id));
+
+       usersRepository.delete(user);
+    }
+}
