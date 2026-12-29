@@ -1,5 +1,6 @@
 package com.ayuva.ayuva.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
@@ -40,10 +41,10 @@ public class Users
 
     private String profilePicture;
 
-    @NotBlank
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String role;
 
-    @NotBlank
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
     private String verificationStatus;
 
     //getters and setters

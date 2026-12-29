@@ -2,6 +2,7 @@ package com.ayuva.ayuva.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.FieldError;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -23,13 +24,15 @@ public class GlobalExceptionHandler {
 
     //handles and displays validation errors caused by invalid request body fields
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<String> handleValidationErrors(MethodArgumentNotValidException e) {
-        String errorMessage = e.getBindingResult()
-                .getFieldErrors()
-                .get(0)
-                .getDefaultMessage();
+    public ResponseEntity<String> handleValidationException(MethodArgumentNotValidException ex) {
 
-        return new ResponseEntity<>(errorMessage, HttpStatus.BAD_REQUEST);
+        String errors = "";
+
+        for (FieldError error : ex.getBindingResult().getFieldErrors()) {
+            errors = errors + error.getField() + ": " + error.getDefaultMessage() + "\n";
+        }
+
+        return new ResponseEntity<>("Validation failed:\n" + errors, HttpStatus.BAD_REQUEST);
     }
 }
 
